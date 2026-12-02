@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import pytest
 
-BACKENDS = ["working_oomp_populate", "working_bearing_records", "working_bearing_scad", "working_bearing_drawing", "working_bearing_native", "working_three_d_model", "action_documentation"]
+BACKENDS = ["working_oomp_populate", "working_bearing_records", "working_bearing_scad", "working_bearing_drawing", "working_bearing_native", "working_three_d_model", "bearing_pad_model", "action_documentation"]
 
 
 def run_entry(**kwargs):

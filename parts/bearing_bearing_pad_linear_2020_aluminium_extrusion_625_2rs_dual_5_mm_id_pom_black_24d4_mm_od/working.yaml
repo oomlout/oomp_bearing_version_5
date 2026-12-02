@@ -1,0 +1,854 @@
+catalogue_schema: oomp_bearing_pad_v5
+oomp_id: bearing_bearing_pad_linear_2020_aluminium_extrusion_625_2rs_dual_5_mm_id_pom_black_24d4_mm_od
+id: bearing_bearing_pad_linear_2020_aluminium_extrusion_625_2rs_dual_5_mm_id_pom_black_24d4_mm_od
+taxonomy_1: bearing
+taxonomy_2: bearing_pad
+taxonomy_3: linear
+taxonomy_4: 2020_aluminium_extrusion
+taxonomy_5: 625_2rs_dual
+taxonomy_6: 5_mm_id
+taxonomy_7: pom_black_24d4_mm_od
+extra_tags:
+- ender_3_category
+- v_slot
+- pom
+- delrin
+- black
+- 625_2rs
+- dual_bearing
+size: 625-2RS dual 24.4
+name: 24.4 mm POM V-slot wheel
+name_proper: 24.4 mm POM V-slot wheel
+series: 2020_v_slot_wheels
+family: linear_bearing_pad
+directory: parts/bearing_bearing_pad_linear_2020_aluminium_extrusion_625_2rs_dual_5_mm_id_pom_black_24d4_mm_od
+bearing_details:
+  designation: 625-2RS
+  count: 2
+  arrangement: dual
+  bore_mm: 5.0
+  outside_mm: 16.0
+  width_mm: 5.0
+pad_dimensions_mm:
+  outside_mm: 24.4
+  width_mm: 10.23
+  seat_mm: 16.0
+  seat_authority: nominal bearing OD; interference allowance not established
+  material: POM / acetal (Delrin-type)
+  colour: black
+spacer_details:
+  bore_mm: 5.2
+  outside_mm: 8.0
+  width_mm: 1.0
+  authority: 'Thingibox bill of materials: 8 x 5.2 x 1 mm steel washer'
+compatibility: Thingibox lists 2020 and 2040 V-slot profiles in its Ender 3 category;
+  not a universal drop-in claim.
+dimensions_mm:
+  bore: 5.0
+  outside: 24.4
+  width: 11.0
+assembly_width_authority: derived from bearing count, bearing widths and declared
+  internal spacer assumption
+dimension_authority: supplier_nominal_body_and_bearing_dimensions
+source_checked: '2026-11-20'
+sources:
+- https://store.thingibox.com/en/ender-3/757-kit_POM_V-slot_wheel.html
+evidence_note: 'Reference 1546 BOM specifies 24.4 x 10.23 mm, two 625-2RS (5 x 16
+  x 5 mm) and the 1 mm washer. The title/type says 625ZZ: closure is unresolved; this
+  record follows the explicit BOM.'
+availability_note: Listing returned both Out-of-Stock and In stock 80 Items across
+  retrieved versions; availability unconfirmed.
+model_note: Reference assembly, not manufacturing CAD. Wheel shoulders, bearing face
+  splits and internal support are illustrative. Body and assembly widths differ; spacer
+  assumptions are explicit.
+closure: 625-2RS
+three_d_model_details:
+  schema_version: 1
+  generator: bearing_pad
+  parameters:
+    bore: 5.0
+    outside: 24.4
+    width: 11.0
+    identity: bearing_bearing_pad_linear_2020_aluminium_extrusion_625_2rs_dual_5_mm_id_pom_black_24d4_mm_od
+    specification: 625-2RS dual 24.4
+    characteristic_dimension_mm: 24.4
+    characteristic_dimension_basis: maximum reference assembly envelope dimension
+    components:
+    - name: wheel_body
+      shape: revolved_profile
+      material_key: pom
+      profile_mm:
+      - &id001
+        - 10.2
+        - 0.3849999999999998
+      - - 12.2
+        - 2.385
+      - - 12.2
+        - 8.615
+      - - 10.2
+        - 10.615
+      - - 8.0
+        - 10.615
+      - - 8.0
+        - 6.0
+      - - 7.65
+        - 6.0
+      - - 7.65
+        - 5.0
+      - - 8.0
+        - 5.0
+      - - 8.0
+        - 0.3849999999999998
+      - *id001
+    - name: bearing_1_inner_race
+      shape: revolved_profile
+      material_key: steel
+      profile_mm:
+      - - 2.5
+        - 0.0
+      - - 3.71
+        - 0.0
+      - - 3.71
+        - 5.0
+      - - 2.5
+        - 5.0
+      - - 2.5
+        - 0.0
+    - name: bearing_1_outer_race
+      shape: revolved_profile
+      material_key: steel
+      profile_mm:
+      - - 6.79
+        - 0.0
+      - - 8.0
+        - 0.0
+      - - 8.0
+        - 5.0
+      - - 6.79
+        - 5.0
+      - - 6.79
+        - 0.0
+    - name: bearing_1_closure
+      shape: revolved_profile
+      material_key: pom
+      profile_mm:
+      - - 3.7225
+        - 0.12
+      - - 6.7775
+        - 0.12
+      - - 6.7775
+        - 4.88
+      - - 3.7225
+        - 4.88
+      - - 3.7225
+        - 0.12
+    - name: bearing_2_inner_race
+      shape: revolved_profile
+      material_key: steel
+      profile_mm:
+      - - 2.5
+        - 6.0
+      - - 3.71
+        - 6.0
+      - - 3.71
+        - 11.0
+      - - 2.5
+        - 11.0
+      - - 2.5
+        - 6.0
+    - name: bearing_2_outer_race
+      shape: revolved_profile
+      material_key: steel
+      profile_mm:
+      - - 6.79
+        - 6.0
+      - - 8.0
+        - 6.0
+      - - 8.0
+        - 11.0
+      - - 6.79
+        - 11.0
+      - - 6.79
+        - 6.0
+    - name: bearing_2_closure
+      shape: revolved_profile
+      material_key: pom
+      profile_mm:
+      - - 3.7225
+        - 6.12
+      - - 6.7775
+        - 6.12
+      - - 6.7775
+        - 10.88
+      - - 3.7225
+        - 10.88
+      - - 3.7225
+        - 6.12
+    - name: internal_spacer
+      shape: revolved_profile
+      material_key: steel
+      profile_mm:
+      - - 2.6
+        - 5.0
+      - - 4.0
+        - 5.0
+      - - 4.0
+        - 6.0
+      - - 2.6
+        - 6.0
+      - - 2.6
+        - 5.0
+    geometry_details:
+      profile:
+        type: solid_v_bevelled_shoulders
+        shoulder_axial_mm: 2.0
+        shoulder_radial_mm: 2.0
+        authority: illustrative shoulder geometry; not manufacturer CAD
+      bearing_face_split_fraction: 0.22
+      bearing_face_recess_mm: 0.12
+      bearing_split_gap_mm: 0.025
+      support_lip_radial_mm: 0.35
+      assembled_seat_mm: 16.0
+      seat_note: Assembly uses nominal bearing OD; bare pad retains supplier seat.
+        No elastic press-fit deformation is simulated.
+      bare_pad_components:
+      - name: wheel_body
+        shape: revolved_profile
+        material_key: pom
+        profile_mm:
+        - &id002
+          - 10.2
+          - 0.3849999999999998
+        - - 12.2
+          - 2.385
+        - - 12.2
+          - 8.615
+        - - 10.2
+          - 10.615
+        - - 8.0
+          - 10.615
+        - - 8.0
+          - 6.0
+        - - 7.65
+          - 6.0
+        - - 7.65
+          - 5.0
+        - - 8.0
+          - 5.0
+        - - 8.0
+          - 0.3849999999999998
+        - *id002
+  model_formats:
+  - glb
+  modelling_note: Reference assembly, not manufacturing CAD. Wheel shoulders, bearing
+    face splits and internal support are illustrative. Body and assembly widths differ;
+    spacer assumptions are explicit.
+  variants:
+    full:
+      angular_segments: 128
+    display:
+      angular_segments: 32
+  views:
+  - isometric
+  - front
+  - back
+  - left
+  - right
+  - top
+  - bottom
+  material:
+    name: Illustrative bearing and spacer metal
+    base_colour_srgb:
+    - 0.62
+    - 0.65
+    - 0.69
+    metallic: 1.0
+    roughness: 0.24
+    roughness_variation: 0.045
+    coat_weight: 0.02
+    coat_roughness: 0.28
+    microtexture_spacing_mm: 0.025
+    microtexture_height_um: 0.8
+    note: Visual finish approximation; catalogue specifies colour only.
+  studio:
+    engine: cycles
+    device: auto
+    seed: 7991
+    low_samples: 24
+    high_samples: 48
+    adaptive_threshold: 0.015
+    denoise: true
+    view_transform: AgX
+    look: AgX - Medium High Contrast
+    exposure: 0.0
+    world_colour:
+    - 0.78
+    - 0.82
+    - 0.9
+    world_strength: 0.35
+    floor_colour_srgb:
+    - 0.93
+    - 0.935
+    - 0.94
+    floor_roughness: 0.55
+    framing_margin: 0.13
+    lights:
+    - name: Key softbox
+      position:
+      - -3
+      - -4
+      - 6
+      power: 650.0
+      width: 4.0
+      height: 5.0
+      colour:
+      - 1.0
+      - 0.96
+      - 0.9
+    - name: Fill softbox
+      position:
+      - 4
+      - -1
+      - 3
+      power: 330.0
+      width: 3.0
+      height: 4.0
+      colour:
+      - 0.9
+      - 0.95
+      - 1.0
+    - name: Rim strip
+      position:
+      - 1
+      - 4
+      - 4
+      power: 850.0
+      width: 1.2
+      height: 5.0
+      colour:
+      - 1.0
+      - 1.0
+      - 1.0
+    poses:
+      isometric:
+        camera_eye:
+        - 1
+        - -1
+        - 1
+        projection: orthographic
+        orientation: principal axis Z up
+      product:
+        camera_eye:
+        - -6
+        - -10
+        - 6
+        projection: orthographic
+        orientation: resting on lower face
+        yaw_degrees: -12.0
+        support: Stable convex-hull support using actual mesh centre of mass.
+        resting_axis: face
+  renders:
+    low:
+      file: render_low.png
+      variant: display
+      pixels: 512
+      view: isometric
+    high:
+      file: render_high.png
+      variant: full
+      pixels: 2048
+      view: isometric
+    product_low:
+      file: render_product_low.png
+      variant: display
+      pixels: 512
+      view: product
+    product_high:
+      file: render_product_high.png
+      variant: full
+      pixels: 2048
+      view: product
+  insert_material:
+    name: Black POM wheel / dark closure approximation
+    base_colour_srgb:
+    - 0.055
+    - 0.06
+    - 0.065
+    metallic: 0.0
+    roughness: 0.3
+    roughness_variation: 0.045
+    coat_weight: 0.025
+    coat_roughness: 0.28
+    microtexture_spacing_mm: 0.025
+    microtexture_height_um: 0.25
+    note: Black acetal visual approximation; dark rubber seals share this preview
+      material only.
+  material_mapping:
+    steel: material
+    pom: insert_material
+  glb_transform:
+  - - 0.001
+    - 0
+    - 0
+    - 0
+  - - 0
+    - 0
+    - 0.001
+    - 0
+  - - 0
+    - -0.001
+    - 0
+    - 0
+  - - 0
+    - 0
+    - 0
+    - 1
+oobb_type: bearing_pad
+oobb_details:
+  oobb_type: bearing_pad
+  run_scad: true
+  run_solidcraft: false
+  angular_segments: 128
+  components:
+  - name: wheel_body
+    shape: revolved_profile
+    material_key: pom
+    profile_mm:
+    - &id003
+      - 10.2
+      - 0.3849999999999998
+    - - 12.2
+      - 2.385
+    - - 12.2
+      - 8.615
+    - - 10.2
+      - 10.615
+    - - 8.0
+      - 10.615
+    - - 8.0
+      - 6.0
+    - - 7.65
+      - 6.0
+    - - 7.65
+      - 5.0
+    - - 8.0
+      - 5.0
+    - - 8.0
+      - 0.3849999999999998
+    - *id003
+  - name: bearing_1_inner_race
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 2.5
+      - 0.0
+    - - 3.71
+      - 0.0
+    - - 3.71
+      - 5.0
+    - - 2.5
+      - 5.0
+    - - 2.5
+      - 0.0
+  - name: bearing_1_outer_race
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 6.79
+      - 0.0
+    - - 8.0
+      - 0.0
+    - - 8.0
+      - 5.0
+    - - 6.79
+      - 5.0
+    - - 6.79
+      - 0.0
+  - name: bearing_1_closure
+    shape: revolved_profile
+    material_key: pom
+    profile_mm:
+    - - 3.7225
+      - 0.12
+    - - 6.7775
+      - 0.12
+    - - 6.7775
+      - 4.88
+    - - 3.7225
+      - 4.88
+    - - 3.7225
+      - 0.12
+  - name: bearing_2_inner_race
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 2.5
+      - 6.0
+    - - 3.71
+      - 6.0
+    - - 3.71
+      - 11.0
+    - - 2.5
+      - 11.0
+    - - 2.5
+      - 6.0
+  - name: bearing_2_outer_race
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 6.79
+      - 6.0
+    - - 8.0
+      - 6.0
+    - - 8.0
+      - 11.0
+    - - 6.79
+      - 11.0
+    - - 6.79
+      - 6.0
+  - name: bearing_2_closure
+    shape: revolved_profile
+    material_key: pom
+    profile_mm:
+    - - 3.7225
+      - 6.12
+    - - 6.7775
+      - 6.12
+    - - 6.7775
+      - 10.88
+    - - 3.7225
+      - 10.88
+    - - 3.7225
+      - 6.12
+  - name: internal_spacer
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 2.6
+      - 5.0
+    - - 4.0
+      - 5.0
+    - - 4.0
+      - 6.0
+    - - 2.6
+      - 6.0
+    - - 2.6
+      - 5.0
+  bare_pad_components:
+  - name: wheel_body
+    shape: revolved_profile
+    material_key: pom
+    profile_mm:
+    - &id004
+      - 10.2
+      - 0.3849999999999998
+    - - 12.2
+      - 2.385
+    - - 12.2
+      - 8.615
+    - - 10.2
+      - 10.615
+    - - 8.0
+      - 10.615
+    - - 8.0
+      - 6.0
+    - - 7.65
+      - 6.0
+    - - 7.65
+      - 5.0
+    - - 8.0
+      - 5.0
+    - - 8.0
+      - 0.3849999999999998
+    - *id004
+  materials:
+    steel:
+      name: Illustrative bearing and spacer metal
+      base_colour_srgb:
+      - 0.62
+      - 0.65
+      - 0.69
+      metallic: 1.0
+      roughness: 0.24
+      roughness_variation: 0.045
+      coat_weight: 0.02
+      coat_roughness: 0.28
+      microtexture_spacing_mm: 0.025
+      microtexture_height_um: 0.8
+      note: Visual finish approximation; catalogue specifies colour only.
+    pom:
+      name: Black POM wheel / dark closure approximation
+      base_colour_srgb:
+      - 0.055
+      - 0.06
+      - 0.065
+      metallic: 0.0
+      roughness: 0.3
+      roughness_variation: 0.045
+      coat_weight: 0.025
+      coat_roughness: 0.28
+      microtexture_spacing_mm: 0.025
+      microtexture_height_um: 0.25
+      note: Black acetal visual approximation; dark rubber seals share this preview
+        material only.
+svg_details:
+  svg_name: bearing_dimension
+  title: 625-2RS dual 24.4 / V-SLOT WHEEL
+  family: LINEAR BEARING PAD
+  dimensions_mm:
+    bore: 5.0
+    outside: 24.4
+    width: 11.0
+  sheet_width_mm: 297
+  sheet_height_mm: 210
+  ink: '#183336'
+  accent: '#147d83'
+  muted: '#61767a'
+  paper: '#ffffff'
+  race_face_fill: '#edf3f3'
+  inner_race_face_outside_mm: 7.42
+  outer_race_face_inside_mm: 16.0
+  line_width_mm: 0.45
+  font_family: Helvetica
+  dimension_font_mm: 4
+  title_font_mm: 6
+  front_centre_mm:
+  - 79
+  - 103
+  side_centre_mm:
+  - 211
+  - 103
+  max_view_width_mm: 78
+  max_side_width_mm: 55
+  dimension_offset_mm: 12
+  arrow_size_mm: 2
+  note: Nominal dimensions in mm. Illustration only; no tolerances or fit allowances.
+  authority: Supplier body / bearing dimensions; assembly derived
+  internal_note: Shoulders and bearing face details illustrative; assembly width includes
+    declared spacer.
+  layout:
+    left_margin_mm: 14
+    right_margin_mm: 283
+    title_y_mm: 22
+    family_y_mm: 33
+    family_font_mm: 3.5
+    brand: OOMP / BEARINGS
+    brand_font_mm: 3.5
+    header_rule_y_mm: 40
+    view_caption_y_mm: 173
+    view_caption_font_mm: 3
+    front_caption: FRONT VIEW
+    side_caption: AXIAL SECTION / ILLUSTRATIVE PROFILE
+    footer_rule_y_mm: 180
+    note_y_mm: 187
+    internal_note_y_mm: 194
+    note_font_mm: 3.2
+    source_y_mm: 202
+    source_font_mm: 3
+    source_prefix: 'SOURCE: '
+    scale_prefix: A4 / scale
+  dimension_style:
+    line_width_mm: 0.25
+    arrow_half_width_ratio: 0.3
+    text_gap_mm: 2
+    extension_mm: 2
+    width_extension_mm: 3
+    centre_extension_mm: 5
+    dash_pattern_mm:
+    - 2
+    - 1
+    flange_leader_offset_mm:
+    - -13
+    - 11
+    flange_text_offset_mm:
+    - -13
+    - 16
+    flange_font_mm: 3.5
+  outline:
+    ink: black
+    line_width_mm: 0.1
+  pad_width_mm: 10.23
+  pad_seat_mm: 16.0
+  components:
+  - name: wheel_body
+    shape: revolved_profile
+    material_key: pom
+    profile_mm:
+    - &id005
+      - 10.2
+      - 0.3849999999999998
+    - - 12.2
+      - 2.385
+    - - 12.2
+      - 8.615
+    - - 10.2
+      - 10.615
+    - - 8.0
+      - 10.615
+    - - 8.0
+      - 6.0
+    - - 7.65
+      - 6.0
+    - - 7.65
+      - 5.0
+    - - 8.0
+      - 5.0
+    - - 8.0
+      - 0.3849999999999998
+    - *id005
+  - name: bearing_1_inner_race
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 2.5
+      - 0.0
+    - - 3.71
+      - 0.0
+    - - 3.71
+      - 5.0
+    - - 2.5
+      - 5.0
+    - - 2.5
+      - 0.0
+  - name: bearing_1_outer_race
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 6.79
+      - 0.0
+    - - 8.0
+      - 0.0
+    - - 8.0
+      - 5.0
+    - - 6.79
+      - 5.0
+    - - 6.79
+      - 0.0
+  - name: bearing_1_closure
+    shape: revolved_profile
+    material_key: pom
+    profile_mm:
+    - - 3.7225
+      - 0.12
+    - - 6.7775
+      - 0.12
+    - - 6.7775
+      - 4.88
+    - - 3.7225
+      - 4.88
+    - - 3.7225
+      - 0.12
+  - name: bearing_2_inner_race
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 2.5
+      - 6.0
+    - - 3.71
+      - 6.0
+    - - 3.71
+      - 11.0
+    - - 2.5
+      - 11.0
+    - - 2.5
+      - 6.0
+  - name: bearing_2_outer_race
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 6.79
+      - 6.0
+    - - 8.0
+      - 6.0
+    - - 8.0
+      - 11.0
+    - - 6.79
+      - 11.0
+    - - 6.79
+      - 6.0
+  - name: bearing_2_closure
+    shape: revolved_profile
+    material_key: pom
+    profile_mm:
+    - - 3.7225
+      - 6.12
+    - - 6.7775
+      - 6.12
+    - - 6.7775
+      - 10.88
+    - - 3.7225
+      - 10.88
+    - - 3.7225
+      - 6.12
+  - name: internal_spacer
+    shape: revolved_profile
+    material_key: steel
+    profile_mm:
+    - - 2.6
+      - 5.0
+    - - 4.0
+      - 5.0
+    - - 4.0
+      - 6.0
+    - - 2.6
+      - 6.0
+    - - 2.6
+      - 5.0
+  component_fills:
+    pom: '#29363a'
+    steel: '#dce6e7'
+  front_rings:
+  - diameter_mm: 24.4
+    fill: '#29363a'
+  - diameter_mm: 16.0
+    fill: '#dce6e7'
+  - diameter_mm: 13.58
+    fill: '#29363a'
+  - diameter_mm: 7.42
+    fill: '#dce6e7'
+  - diameter_mm: 5.0
+    fill: '#ffffff'
+  pad_width_dimension_y_mm: 52
+  seat_note_position_mm:
+  - 79
+  - 160
+  body_note_position_mm:
+  - 211
+  - 160
+label_details:
+  size: 625-2RS dual 24.4
+  dimensions: 5 x 24.4 x 11 mm
+  formats_mm:
+  - - 76.2
+    - 50.8
+  - - 38.1
+    - 25.4
+  ink: '#183336'
+  accent: '#147d83'
+  paper: '#ffffff'
+  font_family: Helvetica
+  view_box_mm:
+  - 0
+  - 0
+  - 76.2
+  - 50.8
+  file_stems:
+  - label_bearing_3x2
+  - label_bearing_1_5x1
+  brand: OOMP / BEARING
+  brand_position_mm:
+  - 5
+  - 10
+  brand_font_mm: 3
+  size_position_mm:
+  - 5
+  - 29
+  size_font_mm: 4.7
+  dimensions_position_mm:
+  - 5
+  - 42
+  dimensions_font_mm: 4
+readme_details:
+  title: 24.4 mm POM V-slot wheel / 625-2RS dual 24.4
+  description: Thingibox lists 2020 and 2040 V-slot profiles in its Ender 3 category;
+    not a universal drop-in claim.

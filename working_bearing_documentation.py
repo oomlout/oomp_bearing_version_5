@@ -40,6 +40,9 @@ def safe(**kwargs):
 def part_page(**kwargs):
     folder = kwargs["folder"]
     part = kwargs["part"]
+    if part["catalogue_schema"] == "oomp_bearing_pad_v5":
+        from bearing_pad_documentation import part_page as pad_page
+        return pad_page(**kwargs)
     s = part["readme_details"]
     d = part["dimensions_mm"]
     lines = ['# ' + s["title"], '', '## Summary', '', s["description"], '']
@@ -98,35 +101,43 @@ def part_page(**kwargs):
 
 def main(**kwargs):
     root = Path(kwargs.get('root', ROOT))
-    selected = list(records(**kwargs))
+    options = dict(kwargs)
+    options["include_pads"] = True
+    selected = list(records(**options))
     for path, part in selected:
         part_page(folder=path.parent, part=part)
     # Navigation always includes the complete catalogue, even after a filtered build.
     groups = defaultdict(list)
-    for path, part in records(root=root):
+    for path, part in records(root=root, include_pads=True):
         groups[part['series']].append(part)
     lines = ['# Bearing catalogue', '', '[Catalogue overview](../README.md)', '', '| Series | Parts |', '| --- | --- |']
     for series in sorted(groups, key=lambda value: natural(value=value)):
         parts = sorted(groups[series], key=lambda part: natural(value=part['size']))
         lines.append(f'| [{series}]({quote(series)}/README.md) | {len(parts)} |')
         page = [f'# {series} series bearings', '', '[All series](../README.md) · [Catalogue overview](../../README.md)', '', '| Bearing | Bore (mm) | Outside (mm) | Width (mm) | Drawing | Model |', '| --- | --- | --- | --- | --- | --- |']
+        if series == "2020_v_slot_wheels":
+            page[0] = "# 2020 V-slot wheels and bearing pads"
+            page[4] = "| Wheel | Axle ID (mm) | Body OD (mm) | Assembly width (mm) | Drawing | Model |"
+            page[2] += " · [Supplier research](../../source_file/bearing_pad/README.md)"
         for part in parts:
             d = part['dimensions_mm']
             relative = '../../parts/' + quote(part['oomp_id'])
             page.append(f'| [{part["size"]}]({relative}/README.md) | {d["bore"]:g} | {d["outside"]:g} | {d["width"]:g} | [PDF]({relative}/working_dimension_a4.pdf) | [GLB]({relative}/three_d_model/model_display.glb) |')
+        if series == "2020_v_slot_wheels":
+            page += ["", "Assembly widths are derived from bearing widths and declared spacer assumptions. Pad-body widths and uninstalled bearing-seat dimensions are recorded separately on each part page. All three sourced wheels use two bearing inserts; mini wheels require matching carriage geometry."]
         write_text(path=root / 'navigation' / series / 'README.md', text='\n'.join(page) + '\n')
     write_text(path=root / 'navigation/README.md', text='\n'.join(lines) + '\n')
     config = json.loads((root / 'documentation.json').read_text(encoding='utf-8'))
     examples = [part for series in groups.values() for part in series if part['size'] in config['example_sizes']]
     summary = config['summary'].format(part_count=sum(len(parts) for parts in groups.values()))
     overview = ['# ' + config['title'], '', '## Summary', '', summary, '']
-    overview += ['| ' + ' | '.join(f'[{p["size"]}](parts/{quote(p["oomp_id"])}/README.md)' for p in examples) + ' |', '| ' + ' | '.join('---' for _ in examples) + ' |', '| ' + ' | '.join(f'![{p["size"]} open bearing render](parts/{quote(p["oomp_id"])}/three_d_model/render_product_low.png)' for p in examples) + ' |', '', 'Generated open-bearing illustrations. Nominal envelopes follow the retained catalogue evidence; internal raceways and balls are illustrative.', '', '## Details', '', '[OOMP directory](' + config['base_directory'] + ') · [Generator and maintenance guide](README_GENERATOR.md) · [Build validation](build_validation.json) · [Visual checks](validation/README.md)', '', 'Each part provides a dimensioned SVG and A4 PDF, 1:1 outline, two printable label sizes, editable OpenSCAD, full and lightweight GLB models, seven SVG views per quality, four studio renders and an editable Blender scene.', '', 'GLB files use metres and Y-up; OpenSCAD uses millimetres. STL exports are not retained. Render previews are 512 px; high-resolution images are 2048 px. Historical native SolidCraft files and their validation evidence are retained where previously generated.', '', 'Dimensions reviewed in October 2026 are preserved, including corrected flanges and double-row widths. Records distinguish manufacturer-checked dimensions from local catalogue values. No new manufacturer verification or stock check is implied by this migration.', '', '## Parts', '', '**[Browse by bearing series](navigation/README.md)** · [All part folders](parts/) · [Source records](parts_source/)', '', '| Family | Parts |', '| --- | --- |']
+    overview += ['| ' + ' | '.join(f'[{p["size"]}](parts/{quote(p["oomp_id"])}/README.md)' for p in examples) + ' |', '| ' + ' | '.join('---' for _ in examples) + ' |', '| ' + ' | '.join(f'![{p["size"]} catalogue render](parts/{quote(p["oomp_id"])}/three_d_model/render_product_low.png)' for p in examples) + ' |', '', 'Generated catalogue illustrations. Bearing internals and wheel shoulder profiles are illustrative; supplier body dimensions and derived assembly widths are distinguished.', '', '## Details', '', '[OOMP directory](' + config['base_directory'] + ') · [Generator and maintenance guide](README_GENERATOR.md) · [Build validation](build_validation.json) · [Visual checks](validation/README.md)', '', 'Each part provides a dimensioned SVG and A4 PDF, 1:1 outline, two printable label sizes, editable OpenSCAD, full and lightweight GLB models, seven SVG views per quality, four studio renders and an editable Blender scene.', '', 'GLB files use metres and Y-up; OpenSCAD uses millimetres. STL exports are not retained. Render previews are 512 px; high-resolution images are 2048 px. Historical native SolidCraft files and their validation evidence are retained where previously generated.', '', 'Dimensions reviewed in October 2026 are preserved, including corrected flanges and double-row widths. Records distinguish manufacturer-checked dimensions from local catalogue values. The V-slot wheel additions were researched separately on 20 November 2026; see their dated supplier evidence and explicit modelling assumptions.', '', '## Parts', '', '**[Browse by bearing series](navigation/README.md)** · [2020 V-slot wheels / bearing pads](navigation/2020_v_slot_wheels/README.md) · [Wheel research](source_file/bearing_pad/README.md) · [All part folders](parts/) · [Source records](parts_source/)', '', '| Family | Parts |', '| --- | --- |']
     families = defaultdict(int)
     for series in groups.values():
         for part in series:
             families[part['family']] += 1
     overview += [f'| {family.replace("_", " ").capitalize()} | {count} |' for family, count in sorted(families.items())]
-    overview += ['', '## Assembly', '', 'Choose a size, inspect its drawing and consult the purchased bearing specification for closure, clearance, tolerances and load ratings. These catalogue models do not establish a fit allowance or installation procedure.', '', '[Source evidence](source_file/solidcraft/) · [Migration record](migration/README.md) · [Explicit bearing declarations](working_oomp_declarations_bearing.py)', '']
+    overview += ['', '## Assembly', '', 'Choose a size, inspect its drawing and consult the purchased bearing specification for closure, clearance, tolerances and load ratings. These catalogue models do not establish a fit allowance or installation procedure.', '', '[Source evidence](source_file/solidcraft/) · [Migration record](migration/README.md) · [Explicit bearing declarations](working_oomp_declarations_bearing.py) · [Bearing-pad declarations](working_oomp_declarations_bearing_pad.py)', '']
     write_text(path=root / 'README.md', text='\n'.join(overview))
     print(f'Updated {len(selected)} bearing pages and {len(groups)} series indexes', flush=True)
     return {"parts": len(selected), "series": len(groups)}

@@ -5,6 +5,7 @@
 | Series | Parts |
 | --- | --- |
 | [600](600/README.md) | 41 |
+| [2020_v_slot_wheels](2020_v_slot_wheels/README.md) | 3 |
 | [5200](5200/README.md) | 17 |
 | [5300](5300/README.md) | 17 |
 | [6000](6000/README.md) | 27 |

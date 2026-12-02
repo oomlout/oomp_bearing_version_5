@@ -1,71 +1,179 @@
 {
-  "filter": "_608_size_",
-  "parts": 1,
-  "passed": 1,
+  "status": "passed",
+  "filter": "bearing_pad",
+  "parts": 3,
+  "passed": 3,
   "failures": [],
   "checks": [
     "source/part recipe equality",
     "recipe/artifact equality",
     "artifact hashes",
-    "STL topology, bore and envelope",
+    "GLB topology, bore and envelope",
     "GLB metre/Y-up dimensions",
     "seven SVG views per quality",
     "four nonblank renders at declared resolution",
     "A4 and label PDF sizes/text",
-    "SCAD/STL compatibility",
-    "generated Markdown links"
+    "SCAD availability and no retained STL",
+    "generated Markdown links",
+    "full catalogue CSV dimensions and exact folder spellings"
   ],
   "results": [
     {
-      "id": "hardware_bearing_600_series_608_size_8_mm_id_22_mm_od_7_mm_depth",
+      "id": "bearing_bearing_pad_linear_2020_aluminium_extrusion_625_2rs_dual_5_mm_id_pom_black_24d4_mm_od",
       "status": "passed",
-      "family": "single_row_deep_groove",
+      "family": "linear_bearing_pad",
       "models": {
         "full": {
-          "triangles": 35328,
+          "triangles": 9728,
           "watertight": true,
-          "connected_solids": 10,
-          "volume_mm3": 1573.29003702518,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            24.4,
+            24.4,
+            11.0
+          ],
           "bounds_mm": [
             [
-              -11.0,
-              -11.0,
+              -12.2,
+              -12.2,
               0.0
             ],
             [
-              11.0,
-              11.0,
-              7.0
+              12.2,
+              12.2,
+              11.0
             ]
           ],
-          "dimensions_mm": [
-            22.0,
-            22.0,
-            7.0
-          ]
+          "volume_mm3": 4238.950366177591
         },
         "display": {
-          "triangles": 8832,
+          "triangles": 2432,
           "watertight": true,
-          "connected_solids": 10,
-          "volume_mm3": 1558.965881596566,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            24.4,
+            24.4,
+            11.0
+          ],
           "bounds_mm": [
             [
-              -11.0,
-              -11.0,
+              -12.2,
+              -12.2,
               0.0
             ],
             [
-              11.0,
-              11.0,
-              7.0
+              12.2,
+              12.2,
+              11.0
             ]
           ],
+          "volume_mm3": 4213.457246973455
+        }
+      }
+    },
+    {
+      "id": "bearing_bearing_pad_linear_2020_aluminium_extrusion_625zz_dual_5_mm_id_pom_black_23d89_mm_od",
+      "status": "passed",
+      "family": "linear_bearing_pad",
+      "models": {
+        "full": {
+          "triangles": 9728,
+          "watertight": true,
+          "connected_solids": 8,
           "dimensions_mm": [
-            22.0,
-            22.0,
-            7.0
-          ]
+            23.89,
+            23.89,
+            11.0
+          ],
+          "bounds_mm": [
+            [
+              -11.945,
+              -11.945,
+              0.0
+            ],
+            [
+              11.945,
+              11.945,
+              11.0
+            ]
+          ],
+          "volume_mm3": 4047.5602011890937
+        },
+        "display": {
+          "triangles": 2432,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            23.89,
+            23.89,
+            11.0
+          ],
+          "bounds_mm": [
+            [
+              -11.945,
+              -11.945,
+              0.0
+            ],
+            [
+              11.945,
+              11.945,
+              11.0
+            ]
+          ],
+          "volume_mm3": 4023.2181056745667
+        }
+      }
+    },
+    {
+      "id": "bearing_bearing_pad_linear_2020_aluminium_extrusion_mr105zz_dual_5_mm_id_pom_black_15d23_mm_od",
+      "status": "passed",
+      "family": "linear_bearing_pad",
+      "models": {
+        "full": {
+          "triangles": 9728,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            15.23,
+            15.23,
+            9.0
+          ],
+          "bounds_mm": [
+            [
+              -7.615,
+              -7.615,
+              0.0
+            ],
+            [
+              7.615,
+              7.615,
+              9.0
+            ]
+          ],
+          "volume_mm3": 1303.1004488911562
+        },
+        "display": {
+          "triangles": 2432,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            15.23,
+            15.23,
+            9.0
+          ],
+          "bounds_mm": [
+            [
+              -7.615,
+              -7.615,
+              0.0
+            ],
+            [
+              7.615,
+              7.615,
+              9.0
+            ]
+          ],
+          "volume_mm3": 1295.2635807495506
         }
       }
     }

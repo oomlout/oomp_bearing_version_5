@@ -37,5 +37,5 @@ def records(**kwargs):
         if pattern and pattern not in path.parent.name and not fnmatch.fnmatchcase(path.parent.name, pattern):
             continue
         part = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-        if part.get("catalogue_schema") == "oomp_bearing_v5":
+        if part.get("catalogue_schema") == "oomp_bearing_v5" or (kwargs.get("include_pads", False) and part.get("catalogue_schema") == "oomp_bearing_pad_v5"):
             yield path, part

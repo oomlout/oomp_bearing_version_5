@@ -24,3 +24,21 @@ reopened successfully with its mesh, camera and materials intact.
 For complete per-part checks rather than visual samples, see
 [catalogue validation](../build_validation.json) and
 [retained native history integrity](../native_history_validation.json).
+
+## V-slot bearing pads — 20 November 2026
+
+All three new wheel records were checked as assembled colour renders and as A4
+dimension-sheet previews. The section illustrations distinguish body width from
+the derived bearing stack and show dark closures on the 2RS variant. These are
+reference geometry illustrations, not certified contact profiles.
+
+![Three wheel product renders, independently framed](bearing_pad_research/render_contact_sheet.png)
+
+[24.4 mm / 625-2RS drawing](bearing_pad_research/0_drawing.png) ·
+[23.89 mm / 625ZZ drawing](bearing_pad_research/1_drawing.png) ·
+[15.23 mm mini / MR105ZZ drawing](bearing_pad_research/2_drawing.png)
+
+The automated checks cover separate named solids, black POM versus metal material
+assignments, assembly and bare-pad envelopes, uninstalled seat diameter, metre/Y-up
+GLB units, artifact hashes, all renders, dimension/label PDFs and documentation
+links. The model cache was exercised again with all three wheel records reused.

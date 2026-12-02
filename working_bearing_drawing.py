@@ -124,7 +124,10 @@ def generate(**kwargs):
     folder = Path(kwargs["folder"])
     part = kwargs["part"]
     svg = folder / "working_dimension.svg"
-    write_text(path=svg, text=drawing_svg(settings=part["svg_details"]))
+    draw = drawing_svg
+    if part["catalogue_schema"] == "oomp_bearing_pad_v5":
+        from bearing_pad_drawing import drawing_svg as draw
+    write_text(path=svg, text=draw(settings=part["svg_details"]))
     export_pdf(svg=svg, pdf=folder / "working_dimension_a4.pdf", title=part["readme_details"]["title"])
     d = part["dimensions_mm"]
     outline_style = part["svg_details"]["outline"]
@@ -149,7 +152,9 @@ def generate(**kwargs):
 
 def main(**kwargs):
     count = 0
-    for path, part in records(**kwargs):
+    options = dict(kwargs)
+    options["include_pads"] = True
+    for path, part in records(**options):
         generate(folder=path.parent, part=part)
         count += 1
     print(f"Generated {count} dimension sheets and label pairs", flush=True)

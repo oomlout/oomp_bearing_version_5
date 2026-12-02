@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "generator": "bearing_pad",
+  "parameters": {
+    "bore": 5.0,
+    "outside": 23.89,
+    "width": 11.0,
+    "identity": "bearing_bearing_pad_linear_2020_aluminium_extrusion_625zz_dual_5_mm_id_pom_black_23d89_mm_od",
+    "specification": "625ZZ dual 23.89",
+    "characteristic_dimension_mm": 23.89,
+    "characteristic_dimension_basis": "maximum reference assembly envelope dimension",
+    "components": [
+      {
+        "name": "wheel_body",
+        "shape": "revolved_profile",
+        "material_key": "pom",
+        "profile_mm": [
+          [
+            9.945,
+            0.3849999999999998
+          ],
+          [
+            11.945,
+            2.385
+          ],
+          [
+            11.945,
+            8.615
+          ],
+          [
+            9.945,
+            10.615
+          ],
+          [
+            8.0,
+            10.615
+          ],
+          [
+            8.0,
+            6.0
+          ],
+          [
+            7.65,
+            6.0
+          ],
+          [
+            7.65,
+            5.0
+          ],
+          [
+            8.0,
+            5.0
+          ],
+          [
+            8.0,
+            0.3849999999999998
+          ],
+          [
+            9.945,
+            0.3849999999999998
+          ]
+        ]
+      },
+      {
+        "name": "bearing_1_inner_race",
+        "shape": "revolved_profile",
+        "material_key": "steel",
+        "profile_mm": [
+          [
+            2.5,
+            0.0
+          ],
+          [
+            3.71,
+            0.0
+          ],
+          [
+            3.71,
+            5.0
+          ],
+          [
+            2.5,
+            5.0
+          ],
+          [
+            2.5,
+            0.0
+          ]
+        ]
+      },
+      {
+        "name": "bearing_1_outer_race",
+        "shape": "revolved_profile",
+        "material_key": "steel",
+        "profile_mm": [
+          [
+            6.79,
+            0.0
+          ],
+          [
+            8.0,
+            0.0
+          ],
+          [
+            8.0,
+            5.0
+          ],
+          [
+            6.79,
+            5.0
+          ],
+          [
+            6.79,
+            0.0
+          ]
+        ]
+      },
+      {
+        "name": "bearing_1_closure",
+        "shape": "revolved_profile",
+        "material_key": "steel",
+        "profile_mm": [
+          [
+            3.7225,
+            0.12
+          ],
+          [
+            6.7775,
+            0.12
+          ],
+          [
+            6.7775,
+            4.88
+          ],
+          [
+            3.7225,
+            4.88
+          ],
+          [
+            3.7225,
+            0.12
+          ]
+        ]
+      },
+      {
+        "name": "bearing_2_inner_race",
+        "shape": "revolved_profile",
+        "material_key": "steel",
+        "profile_mm": [
+          [
+            2.5,
+            6.0
+          ],
+          [
+            3.71,
+            6.0
+          ],
+          [
+            3.71,
+            11.0
+          ],
+          [
+            2.5,
+            11.0
+          ],
+          [
+            2.5,
+            6.0
+          ]
+        ]
+      },
+      {
+        "name": "bearing_2_outer_race",
+        "shape": "revolved_profile",
+        "material_key": "steel",
+        "profile_mm": [
+          [
+            6.79,
+            6.0
+          ],
+          [
+            8.0,
+            6.0
+          ],
+          [
+            8.0,
+            11.0
+          ],
+          [
+            6.79,
+            11.0
+          ],
+          [
+            6.79,
+            6.0
+          ]
+        ]
+      },
+      {
+        "name": "bearing_2_closure",
+        "shape": "revolved_profile",
+        "material_key": "steel",
+        "profile_mm": [
+          [
+            3.7225,
+            6.12
+          ],
+          [
+            6.7775,
+            6.12
+          ],
+          [
+            6.7775,
+            10.88
+          ],
+          [
+            3.7225,
+            10.88
+          ],
+          [
+            3.7225,
+            6.12
+          ]
+        ]
+      },
+      {
+        "name": "internal_spacer",
+        "shape": "revolved_profile",
+        "material_key": "steel",
+        "profile_mm": [
+          [
+            2.6,
+            5.0
+          ],
+          [
+            4.0,
+            5.0
+          ],
+          [
+            4.0,
+            6.0
+          ],
+          [
+            2.6,
+            6.0
+          ],
+          [
+            2.6,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "geometry_details": {
+      "profile": {
+        "type": "solid_v_bevelled_shoulders",
+        "shoulder_axial_mm": 2.0,
+        "shoulder_radial_mm": 2.0,
+        "authority": "illustrative shoulder geometry; not manufacturer CAD"
+      },
+      "bearing_face_split_fraction": 0.22,
+      "bearing_face_recess_mm": 0.12,
+      "bearing_split_gap_mm": 0.025,
+      "support_lip_radial_mm": 0.35,
+      "assembled_seat_mm": 16.0,
+      "seat_note": "Assembly uses nominal bearing OD; bare pad retains supplier seat. No elastic press-fit deformation is simulated.",
+      "bare_pad_components": [
+        {
+          "name": "wheel_body",
+          "shape": "revolved_profile",
+          "material_key": "pom",
+          "profile_mm": [
+            [
+              9.945,
+              0.3849999999999998
+            ],
+            [
+              11.945,
+              2.385
+            ],
+            [
+              11.945,
+              8.615
+            ],
+            [
+              9.945,
+              10.615
+            ],
+            [
+              8.0,
+              10.615
+            ],
+            [
+              8.0,
+              6.0
+            ],
+            [
+              7.65,
+              6.0
+            ],
+            [
+              7.65,
+              5.0
+            ],
+            [
+              8.0,
+              5.0
+            ],
+            [
+              8.0,
+              0.3849999999999998
+            ],
+            [
+              9.945,
+              0.3849999999999998
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "model_formats": [
+    "glb"
+  ],
+  "modelling_note": "Reference assembly, not manufacturing CAD. Wheel shoulders, bearing face splits and internal support are illustrative. Body and assembly widths differ; spacer assumptions are explicit.",
+  "variants": {
+    "full": {
+      "angular_segments": 128
+    },
+    "display": {
+      "angular_segments": 32
+    }
+  },
+  "views": [
+    "isometric",
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+  ],
+  "material": {
+    "name": "Illustrative bearing and spacer metal",
+    "base_colour_srgb": [
+      0.62,
+      0.65,
+      0.69
+    ],
+    "metallic": 1.0,
+    "roughness": 0.24,
+    "roughness_variation": 0.045,
+    "coat_weight": 0.02,
+    "coat_roughness": 0.28,
+    "microtexture_spacing_mm": 0.025,
+    "microtexture_height_um": 0.8,
+    "note": "Visual finish approximation; catalogue specifies colour only."
+  },
+  "studio": {
+    "engine": "cycles",
+    "device": "auto",
+    "seed": 7991,
+    "low_samples": 24,
+    "high_samples": 48,
+    "adaptive_threshold": 0.015,
+    "denoise": true,
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "world_colour": [
+      0.78,
+      0.82,
+      0.9
+    ],
+    "world_strength": 0.35,
+    "floor_colour_srgb": [
+      0.93,
+      0.935,
+      0.94
+    ],
+    "floor_roughness": 0.55,
+    "framing_margin": 0.13,
+    "lights": [
+      {
+        "name": "Key softbox",
+        "position": [
+          -3,
+          -4,
+          6
+        ],
+        "power": 650.0,
+        "width": 4.0,
+        "height": 5.0,
+        "colour": [
+          1.0,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "name": "Fill softbox",
+        "position": [
+          4,
+          -1,
+          3
+        ],
+        "power": 330.0,
+        "width": 3.0,
+        "height": 4.0,
+        "colour": [
+          0.9,
+          0.95,
+          1.0
+        ]
+      },
+      {
+        "name": "Rim strip",
+        "position": [
+          1,
+          4,
+          4
+        ],
+        "power": 850.0,
+        "width": 1.2,
+        "height": 5.0,
+        "colour": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "poses": {
+      "isometric": {
+        "camera_eye": [
+          1,
+          -1,
+          1
+        ],
+        "projection": "orthographic",
+        "orientation": "principal axis Z up"
+      },
+      "product": {
+        "camera_eye": [
+          -6,
+          -10,
+          6
+        ],
+        "projection": "orthographic",
+        "orientation": "resting on lower face",
+        "yaw_degrees": -12.0,
+        "support": "Stable convex-hull support using actual mesh centre of mass.",
+        "resting_axis": "face"
+      }
+    }
+  },
+  "renders": {
+    "low": {
+      "file": "render_low.png",
+      "variant": "display",
+      "pixels": 512,
+      "view": "isometric"
+    },
+    "high": {
+      "file": "render_high.png",
+      "variant": "full",
+      "pixels": 2048,
+      "view": "isometric"
+    },
+    "product_low": {
+      "file": "render_product_low.png",
+      "variant": "display",
+      "pixels": 512,
+      "view": "product"
+    },
+    "product_high": {
+      "file": "render_product_high.png",
+      "variant": "full",
+      "pixels": 2048,
+      "view": "product"
+    }
+  },
+  "insert_material": {
+    "name": "Black POM wheel / dark closure approximation",
+    "base_colour_srgb": [
+      0.055,
+      0.06,
+      0.065
+    ],
+    "metallic": 0.0,
+    "roughness": 0.3,
+    "roughness_variation": 0.045,
+    "coat_weight": 0.025,
+    "coat_roughness": 0.28,
+    "microtexture_spacing_mm": 0.025,
+    "microtexture_height_um": 0.25,
+    "note": "Black acetal visual approximation; dark rubber seals share this preview material only."
+  },
+  "material_mapping": {
+    "steel": "material",
+    "pom": "insert_material"
+  },
+  "glb_transform": [
+    [
+      0.001,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0.001,
+      0
+    ],
+    [
+      0,
+      -0.001,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ]
+}

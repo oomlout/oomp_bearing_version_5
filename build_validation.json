@@ -1,8 +1,8 @@
 {
   "status": "passed",
   "filter": "",
-  "parts": 339,
-  "passed": 339,
+  "parts": 342,
+  "passed": 342,
   "failures": [],
   "checks": [
     "source/part recipe equality",
@@ -18,6 +18,165 @@
     "full catalogue CSV dimensions and exact folder spellings"
   ],
   "results": [
+    {
+      "id": "bearing_bearing_pad_linear_2020_aluminium_extrusion_625_2rs_dual_5_mm_id_pom_black_24d4_mm_od",
+      "status": "passed",
+      "family": "linear_bearing_pad",
+      "models": {
+        "full": {
+          "triangles": 9728,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            24.4,
+            24.4,
+            11.0
+          ],
+          "bounds_mm": [
+            [
+              -12.2,
+              -12.2,
+              0.0
+            ],
+            [
+              12.2,
+              12.2,
+              11.0
+            ]
+          ],
+          "volume_mm3": 4238.950366177591
+        },
+        "display": {
+          "triangles": 2432,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            24.4,
+            24.4,
+            11.0
+          ],
+          "bounds_mm": [
+            [
+              -12.2,
+              -12.2,
+              0.0
+            ],
+            [
+              12.2,
+              12.2,
+              11.0
+            ]
+          ],
+          "volume_mm3": 4213.457246973455
+        }
+      }
+    },
+    {
+      "id": "bearing_bearing_pad_linear_2020_aluminium_extrusion_625zz_dual_5_mm_id_pom_black_23d89_mm_od",
+      "status": "passed",
+      "family": "linear_bearing_pad",
+      "models": {
+        "full": {
+          "triangles": 9728,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            23.89,
+            23.89,
+            11.0
+          ],
+          "bounds_mm": [
+            [
+              -11.945,
+              -11.945,
+              0.0
+            ],
+            [
+              11.945,
+              11.945,
+              11.0
+            ]
+          ],
+          "volume_mm3": 4047.5602011890937
+        },
+        "display": {
+          "triangles": 2432,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            23.89,
+            23.89,
+            11.0
+          ],
+          "bounds_mm": [
+            [
+              -11.945,
+              -11.945,
+              0.0
+            ],
+            [
+              11.945,
+              11.945,
+              11.0
+            ]
+          ],
+          "volume_mm3": 4023.2181056745667
+        }
+      }
+    },
+    {
+      "id": "bearing_bearing_pad_linear_2020_aluminium_extrusion_mr105zz_dual_5_mm_id_pom_black_15d23_mm_od",
+      "status": "passed",
+      "family": "linear_bearing_pad",
+      "models": {
+        "full": {
+          "triangles": 9728,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            15.23,
+            15.23,
+            9.0
+          ],
+          "bounds_mm": [
+            [
+              -7.615,
+              -7.615,
+              0.0
+            ],
+            [
+              7.615,
+              7.615,
+              9.0
+            ]
+          ],
+          "volume_mm3": 1303.1004488911562
+        },
+        "display": {
+          "triangles": 2432,
+          "watertight": true,
+          "connected_solids": 8,
+          "dimensions_mm": [
+            15.23,
+            15.23,
+            9.0
+          ],
+          "bounds_mm": [
+            [
+              -7.615,
+              -7.615,
+              0.0
+            ],
+            [
+              7.615,
+              7.615,
+              9.0
+            ]
+          ],
+          "volume_mm3": 1295.2635807495506
+        }
+      }
+    },
     {
       "id": "hardware_bearing_16000_series_16001_size_12_mm_id_28_mm_od_7_mm_depth",
       "status": "passed",
@@ -17985,8 +18144,5 @@
         }
       }
     }
-  ],
-  "rechecked_parts": [
-    "hardware_bearing_5200_series_5210_size_50_mm_id_90_mm_od_30.2_mm_depth"
   ]
 }

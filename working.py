@@ -36,8 +36,12 @@ def run(**kwargs):
         import working_bearing_native
         working_bearing_native.main(**options)
     if options.get("run_three_d_model", False):
-        import working_three_d_model
-        working_three_d_model.main(**options)
+        from bearing_io import records
+        if next(records(**options), None) is not None:
+            import working_three_d_model
+            working_three_d_model.main(**options)
+        import bearing_pad_model
+        bearing_pad_model.main(**options)
     if options.get("run_documentation", True):
         import action_documentation
         action_documentation.main(**options)

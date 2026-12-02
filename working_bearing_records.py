@@ -8,6 +8,7 @@ def main(**kwargs):
     root = Path(kwargs.get("root", ROOT))
     options = dict(kwargs)
     options["store"] = "parts_source"
+    options["include_pads"] = True
     count = 0
     for path, source in records(**options):
         destination = root / "parts" / source["oomp_id"] / "working.yaml"

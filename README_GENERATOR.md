@@ -109,6 +109,33 @@ Native generation is deliberately opt-in and preserves historical generations.
 [Original native workflow](migration/legacy/SOLIDCRAFT_BEARINGS.md) ·
 [OOMP documentation standard](https://github.com/oomlout/oomlout_oomp_version_5/blob/main/presentation/README.md)
 
+## V-slot wheels / bearing pads
+
+The catalogue also includes three supplier-backed black POM wheel records.
+Edit `working_oomp_declarations_bearing_pad.py`; its explicit, multiline dictionaries
+declare bearing count, supplier body dimensions, spacer assumptions, taxonomy and
+source evidence. `working_oomp_populate_bearing_pad.py` resolves all component
+polygons, materials, camera/render settings, drawing dimensions and labels into
+`parts_source`. No geometry dimension is guessed by the downstream builders.
+
+```powershell
+python -c "import working; working.main(filter='bearing_pad')"
+python working_validate_bearings.py --filter bearing_pad
+```
+
+Wheel outputs add pad-only GLB/SCAD alongside the assembly. GLB components have
+separate black POM and metal materials. The dimension sheet shows the illustrative
+axial section and labels body width separately from derived assembly width.
+`single`/`dual` denotes bearing count; all currently sourced wheel entries are dual.
+See [supplier research](source_file/bearing_pad/README.md) for source conflicts and
+the distinction between measured catalogue dimensions and illustrative geometry.
+
+The existing bearing builder keeps its own schema/cache. `bearing_pad_model.py`
+builds the new family sequentially with a separate manifest/cache, so adding wheels
+does not invalidate the 339 existing bearing renders. The normal `working.py`
+pipeline runs both builders; direct `working_three_d_model.py` remains the classic
+bearing-only backend. Native SolidCraft remains limited to classic bearings.
+
 ## STL storage policy
 
 STL exports are not retained or tracked, including historical exports. Normal

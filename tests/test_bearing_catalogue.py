@@ -15,8 +15,8 @@ from working_oomp_declarations_bearing import declarations
 
 def test_catalogue_coverage_identity_and_corrected_sources():
     options = get_options()
-    assert len(options) == 339
-    assert len({p["oomp_id"].lower() for p in options}) == 339
+    assert len(options) == 342
+    assert len({p["oomp_id"].lower() for p in options}) == 342
     sizes = {p["size"]: p for p in options}
     assert sizes["6208"]["dimensions_mm"] == {"bore": 40.0, "outside": 80.0, "width": 18.0}
     assert sizes["F608"]["dimensions_mm"]["flange_diameter"] == 25

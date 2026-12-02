@@ -54,15 +54,20 @@ def validate_part(**kwargs):
         if file.stat().st_size != item["bytes"] or hashlib.sha256(file.read_bytes()).hexdigest() != item["sha256"]:
             raise ValueError(f"Changed or incomplete artifact: {name}")
     d = part["dimensions_mm"]
+    is_pad = part["catalogue_schema"] == "oomp_bearing_pad_v5"
     diameter = d.get("flange_diameter", d["outside"])
     for variant in ["full", "display"]:
         glb = trimesh.load(output / f"model_{variant}.glb", force="scene")
         mesh = glb.to_mesh()
-        mesh.merge_vertices()
+        if not is_pad:
+            mesh.merge_vertices()
         mesh.apply_transform(np.array([[1000, 0, 0, 0], [0, 0, -1000, 0], [0, 1000, 0, 0], [0, 0, 0, 1]]))
         if not mesh.is_watertight or not mesh.is_winding_consistent or mesh.volume <= 0:
             raise ValueError(f"Invalid {variant} mesh")
-        if mesh.body_count != 2 + recipe["parameters"]["ball_count"]:
+        if is_pad:
+            from bearing_pad_validation import validate_models
+            validate_models(part=part, output=output, variant=variant, scene=glb)
+        elif mesh.body_count != 2 + recipe["parameters"]["ball_count"]:
             raise ValueError("Missing race or ball")
         if not np.allclose(mesh.extents, [diameter, diameter, d["width"]], atol=3e-5):
             raise ValueError("Mesh envelope differs from declared dimensions")
@@ -100,7 +105,9 @@ def main(**kwargs):
     report_path = root / ("build_validation_filtered.json" if kwargs.get("filter") else "build_validation.json")
     write_json(path=report_path, data={"status": "running", "filter": kwargs.get("filter", "")})
     results = []
-    for path, part in records(**kwargs):
+    options = dict(kwargs)
+    options["include_pads"] = True
+    for path, part in records(**options):
         try:
             results.append(validate_part(path=path, part=part, root=root))
         except Exception as error:
@@ -119,7 +126,8 @@ def main(**kwargs):
     if not kwargs.get("filter"):
         with (root / "source_file/dimension/oomp_bearing_sizes.csv").open(encoding="utf-8-sig") as handle:
             source_rows = list(csv.DictReader(handle))
-        expected = len(source_rows)
+        from working_oomp_declarations_bearing_pad import declarations as pad_declarations
+        expected = len(source_rows) + len(pad_declarations())
         source_dimensions = {(row["series"], row["size"]): [float(row[key]) for key in ["id", "od", "width"]] for row in source_rows}
         for _, part in records(root=root):
             measured = [part["dimensions_mm"][key] for key in ["bore", "outside", "width"]]
@@ -127,7 +135,7 @@ def main(**kwargs):
                 failures.append({"id": part["oomp_id"], "error": "Dimensions differ from the retained source CSV"})
         sources = list((root / "parts_source").glob("*/working.yaml"))
         if len(results) != expected or len(sources) != expected:
-            failures.append({"error": f"Catalogue coverage mismatch: CSV={expected}, source={len(sources)}, parts={len(results)}"})
+            failures.append({"error": f"Catalogue coverage mismatch: CSV plus pad declarations={expected}, source={len(sources)}, parts={len(results)}"})
         if {path.parent.name for path in sources} != {result["id"] for result in results}:
             failures.append({"error": "Source and materialized folder spellings differ"})
     report = {}
